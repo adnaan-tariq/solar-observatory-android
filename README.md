@@ -8,8 +8,6 @@
   <img alt="Solar Observatory" src="assets/brand/horizontal-ink.svg" width="320">
 </picture>
 
-<br><br>
-
 <p><strong>Live solar power flow, energy analytics, net-metering bills, and grid alerts on Android.</strong></p>
 
 <p>
