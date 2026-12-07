@@ -159,8 +159,16 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          if ! sdkmanager 'platforms;android-37' 'build-tools;37.0.0' \
+          # sdkmanager is not on PATH on GitHub's Ubuntu runners.
+          sdkmanager="${ANDROID_HOME:?ANDROID_HOME is not set}/cmdline-tools/latest/bin/sdkmanager"
+          if [[ ! -x "$sdkmanager" ]]; then
+            echo "::error::sdkmanager was not found under ANDROID_HOME."
+            exit 1
+          fi
+          # The SDK log holds only package names and progress, so it is safe to show.
+          if ! "$sdkmanager" --install 'platforms;android-37.0' 'build-tools;37.0.0' \
               'ndk;27.1.12297006' 'cmake;3.22.1' > "$RUNNER_TEMP/solar-release/sdk.log" 2>&1; then
+            tail -n 40 "$RUNNER_TEMP/solar-release/sdk.log"
             echo "::error::The required Android SDK, Build Tools, NDK or CMake could not be installed."
             exit 1
           fi
