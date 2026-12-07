@@ -1,0 +1,210 @@
+name: Signed Android release
+
+on:
+  workflow_dispatch:
+    inputs:
+      source_sha:
+        description: Full commit SHA from private main
+        required: true
+        type: string
+      notes:
+        description: Public release notes (up to 200 characters)
+        required: false
+        type: string
+
+permissions: {}
+
+concurrency:
+  group: release
+  cancel-in-progress: true
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    environment: release
+    permissions:
+      contents: write
+    steps:
+      - name: Verify source and upload keystore
+        timeout-minutes: 1
+        shell: bash
+        env:
+          SOURCE_SHA: ${{ inputs.source_sha }}
+          PRIVATE_REPO_DEPLOY_KEY: ${{ secrets.PRIVATE_REPO_DEPLOY_KEY }}
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_UPLOAD_CERT_SHA256: ${{ vars.ANDROID_UPLOAD_CERT_SHA256 }}
+        run: |
+          set -euo pipefail
+          umask 077
+          if [[ ! "$SOURCE_SHA" =~ ^[[:xdigit:]]{40}$ || "$GITHUB_REF" != refs/heads/main ]]; then
+            echo "::error::Dispatch this workflow on public main with a full private commit SHA."
+            exit 1
+          fi
+          if [[ -z "$PRIVATE_REPO_DEPLOY_KEY" || -z "$ANDROID_KEYSTORE_BASE64" ||
+                -z "$ANDROID_KEYSTORE_PASSWORD" || -z "$ANDROID_KEY_ALIAS" ||
+                ! "$ANDROID_UPLOAD_CERT_SHA256" =~ ^[[:xdigit:]]{64}$ ]]; then
+            echo "::error::The release environment is missing valid signing or source credentials."
+            exit 1
+          fi
+
+          signing="$RUNNER_TEMP/solar-release"
+          mkdir "$signing"
+          trap 'rm -f -- "$signing/deploy-key" "$signing/known_hosts"' EXIT
+          printf '%s\n' "$PRIVATE_REPO_DEPLOY_KEY" > "$signing/deploy-key"
+          unset PRIVATE_REPO_DEPLOY_KEY
+          printf '%s\n' 'github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl' > "$signing/known_hosts"
+          export GIT_SSH_COMMAND="ssh -i \"$signing/deploy-key\" -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=\"$signing/known_hosts\""
+          if ! (git init -q source &&
+                git -C source fetch -q --tags git@github.com:adnaan-tariq/solarman-energy-monitor.git \
+                  refs/heads/main:refs/remotes/origin/main) > /dev/null 2>&1; then
+            echo "::error::Could not fetch private main and tags. Check the read-only deploy key."
+            exit 1
+          fi
+          if [[ "$(git -C source cat-file -t "$SOURCE_SHA" 2>/dev/null || true)" != commit ]] ||
+             ! git -C source merge-base --is-ancestor "$SOURCE_SHA" refs/remotes/origin/main 2>/dev/null ||
+             ! git -C source checkout -q --detach "$SOURCE_SHA" > /dev/null 2>&1; then
+            echo "::error::The requested commit must be on private main."
+            exit 1
+          fi
+          if ! printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$signing/upload.jks"; then
+            echo "::error::The upload keystore secret is not valid base64."
+            exit 1
+          fi
+          unset ANDROID_KEYSTORE_BASE64
+          if ! digest=$(keytool -exportcert -keystore "$signing/upload.jks" \
+              -storepass:env ANDROID_KEYSTORE_PASSWORD -alias "$ANDROID_KEY_ALIAS" 2>/dev/null |
+              sha256sum); then
+            echo "::error::The keystore could not be opened or the signing alias is missing."
+            exit 1
+          fi
+          if [[ "${digest%% *}" != "${ANDROID_UPLOAD_CERT_SHA256,,}" ]]; then
+            echo "::error::The keystore certificate does not match the configured fingerprint."
+            exit 1
+          fi
+
+      - name: Allocate the next Android version
+        id: version
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          private_tags=$(git -C source tag --list 'v1.0.*')
+          public_tags=$(gh api --paginate "repos/$GITHUB_REPOSITORY/tags?per_page=100" --jq '.[].name')
+          public_releases=$(gh api --paginate "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq '.[].tag_name')
+          highest=5
+          while IFS= read -r tag; do
+            if [[ "$tag" == v1.0.0 ]]; then
+              code=5
+            elif [[ "$tag" =~ ^v1\.0\.([1-9][0-9]*)$ ]]; then
+              code="${BASH_REMATCH[1]}"
+            else
+              continue
+            fi
+            if (( ${#code} > 10 || code >= 2100000000 )); then
+              echo "::error::Android version code space is exhausted."
+              exit 1
+            fi
+            if (( code > highest )); then highest=$code; fi
+          done <<< "$private_tags"$'\n'"$public_tags"$'\n'"$public_releases"
+          printf 'previous=%s\ncode=%s\n' "$highest" "$((highest + 1))" >> "$GITHUB_OUTPUT"
+
+      - name: Set up Node.js and npm cache
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: |
+            source/package-lock.json
+            source/apps/mobile/package-lock.json
+
+      - name: Set up Java
+        uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
+          java-version: 17
+          overwrite-settings: false
+
+      - name: Cache Gradle dependencies
+        uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25 # v5
+        with:
+          path: |
+            ~/.gradle/caches/modules-2
+            ~/.gradle/wrapper/dists
+          key: gradle-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('source/package-lock.json', 'source/apps/mobile/package-lock.json', 'source/apps/mobile/app.json', 'source/apps/mobile/plugins/**') }}
+
+      - name: Install Android build tools and dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! sdkmanager 'build-tools;37.0.0' > "$RUNNER_TEMP/solar-release/sdk.log" 2>&1; then
+            echo "::error::Android Build Tools 37.0.0 could not be installed."
+            exit 1
+          fi
+          if ! (cd source && npm ci --no-audit --no-fund && cd apps/mobile && npm ci --no-audit --no-fund) \
+              > "$RUNNER_TEMP/solar-release/npm.log" 2>&1; then
+            echo "::error::npm ci failed in the private source checkout."
+            exit 1
+          fi
+
+      - name: Build, sign and verify the APK
+        shell: pwsh
+        working-directory: source
+        env:
+          SOLAR_MOBILE_ENV: production
+          EXPO_PUBLIC_CONVEX_URL: ${{ vars.EXPO_PUBLIC_CONVEX_URL }}
+          EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY: ${{ secrets.EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY }}
+          GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_UPLOAD_CERT_SHA256: ${{ vars.ANDROID_UPLOAD_CERT_SHA256 }}
+          VERSION_CODE: ${{ steps.version.outputs.code }}
+          PREVIOUS_VERSION_CODE: ${{ steps.version.outputs.previous }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $signing = Join-Path $env:RUNNER_TEMP 'solar-release'
+          if (!$env:GOOGLE_SERVICES_JSON -or !$env:ANDROID_KEY_PASSWORD) {
+              throw 'The Firebase configuration or signing key password is missing.'
+          }
+          Set-Content -LiteralPath 'apps/mobile/google-services.json' -Value $env:GOOGLE_SERVICES_JSON -NoNewline -Encoding utf8
+          Remove-Item Env:GOOGLE_SERVICES_JSON
+          try {
+              # Private Gradle, Expo and signing output must stay out of public run logs.
+              & ./apps/mobile/scripts/build-production.ps1 -NonInteractive -VersionCode ([int]$env:VERSION_CODE) -PreviousVersionCode ([int]$env:PREVIOUS_VERSION_CODE) -KeystorePath (Join-Path $signing 'upload.jks') *> (Join-Path $signing 'build.log')
+          } catch {
+              throw 'The private production build or APK verification failed. Reproduce it with the local production build script.'
+          }
+
+      - name: Remove signing and build inputs
+        if: always()
+        shell: bash
+        run: |
+          rm -f -- "$RUNNER_TEMP/solar-release/"{deploy-key,known_hosts,upload.jks,sdk.log,npm.log,build.log}
+          rm -f -- source/apps/mobile/google-services.json
+
+      - name: Publish verified APK and SHA-256
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION_CODE: ${{ steps.version.outputs.code }}
+          SOURCE_SHA: ${{ inputs.source_sha }}
+          RELEASE_NOTES: ${{ inputs.notes }}
+        run: |
+          set -euo pipefail
+          version="1.0.$VERSION_CODE"
+          tag="v$version"
+          cd source/apps/mobile/dist/release
+          apk="solar-observatory-$version-$VERSION_CODE.apk"
+          sha256sum -- "$apk" > "$apk.sha256"
+          notes="$RELEASE_NOTES"
+          if [[ -z "$notes" ]]; then notes="Built from ${SOURCE_SHA:0:7}"; fi
+          export GH_REPO="$GITHUB_REPOSITORY"
+          # Creating the ref first rejects duplicates atomically. If upload fails,
+          # leave the version reserved so the next run cannot reuse it.
+          gh api --method POST "repos/$GH_REPO/git/refs" -f "ref=refs/tags/$tag" -f "sha=$GITHUB_SHA" --silent
+          gh release create "$tag" --verify-tag --title "Solar Observatory Android $version" \
+            --notes "${notes:0:200}" -- "$apk" "$apk.sha256"
