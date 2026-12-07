@@ -159,8 +159,9 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          if ! sdkmanager 'build-tools;37.0.0' > "$RUNNER_TEMP/solar-release/sdk.log" 2>&1; then
-            echo "::error::Android Build Tools 37.0.0 could not be installed."
+          if ! sdkmanager 'platforms;android-37' 'build-tools;37.0.0' \
+              'ndk;27.1.12297006' 'cmake;3.22.1' > "$RUNNER_TEMP/solar-release/sdk.log" 2>&1; then
+            echo "::error::The required Android SDK, Build Tools, NDK or CMake could not be installed."
             exit 1
           fi
           if ! (cd source && npm ci --no-audit --no-fund && cd apps/mobile && npm ci --no-audit --no-fund) \
