@@ -13,33 +13,12 @@
 <p><strong>Live solar power flow, energy analytics, net-metering bills, and grid alerts on Android.</strong></p>
 
 <p>
-  <a href="https://github.com/adnaan-tariq/solar-observatory-android/releases">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/github/v/release/adnaan-tariq/solar-observatory-android?label=release&style=flat&labelColor=0e0f0c&color=9fe870">
-      <source media="(prefers-color-scheme: light)" srcset="https://img.shields.io/github/v/release/adnaan-tariq/solar-observatory-android?label=release&style=flat&labelColor=e8ebe6&color=0e0f0c">
-      <img alt="Latest release" src="https://img.shields.io/github/v/release/adnaan-tariq/solar-observatory-android?label=release&style=flat&labelColor=e8ebe6&color=0e0f0c">
-    </picture>
-  </a>
-  <a href="#install">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Android-7.0%2B-9fe870?style=flat&labelColor=0e0f0c">
-      <source media="(prefers-color-scheme: light)" srcset="https://img.shields.io/badge/Android-7.0%2B-0e0f0c?style=flat&labelColor=e8ebe6">
-      <img alt="Requires Android 7.0 or newer" src="https://img.shields.io/badge/Android-7.0%2B-0e0f0c?style=flat&labelColor=e8ebe6">
-    </picture>
-  </a>
-  <a href="https://github.com/adnaan-tariq/solar-observatory-android/releases">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/github/downloads/adnaan-tariq/solar-observatory-android/total?label=downloads&style=flat&labelColor=0e0f0c&color=9fe870">
-      <source media="(prefers-color-scheme: light)" srcset="https://img.shields.io/github/downloads/adnaan-tariq/solar-observatory-android/total?label=downloads&style=flat&labelColor=e8ebe6&color=0e0f0c">
-      <img alt="Total release downloads" src="https://img.shields.io/github/downloads/adnaan-tariq/solar-observatory-android/total?label=downloads&style=flat&labelColor=e8ebe6&color=0e0f0c">
-    </picture>
-  </a>
+  <a href="https://github.com/adnaan-tariq/solar-observatory-android/releases"><picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/github/v/release/adnaan-tariq/solar-observatory-android?label=release&style=flat&labelColor=0e0f0c&color=9fe870"><source media="(prefers-color-scheme: light)" srcset="https://img.shields.io/github/v/release/adnaan-tariq/solar-observatory-android?label=release&style=flat&labelColor=e8ebe6&color=0e0f0c"><img alt="Latest release" src="https://img.shields.io/github/v/release/adnaan-tariq/solar-observatory-android?label=release&style=flat&labelColor=e8ebe6&color=0e0f0c"></picture></a>&nbsp;
+  <a href="#install"><picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Android-7.0%2B-9fe870?style=flat&labelColor=0e0f0c"><source media="(prefers-color-scheme: light)" srcset="https://img.shields.io/badge/Android-7.0%2B-0e0f0c?style=flat&labelColor=e8ebe6"><img alt="Requires Android 7.0 or newer" src="https://img.shields.io/badge/Android-7.0%2B-0e0f0c?style=flat&labelColor=e8ebe6"></picture></a>
 </p>
 
 <p>
-  <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22pk.adnantariq.solarobservatory%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Fadnaan-tariq%2Fsolar-observatory-android%22%2C%22author%22%3A%22adnaan-tariq%22%2C%22name%22%3A%22Solar%20Observatory%22%2C%22additionalSettings%22%3A%22%7B%5C%22includePrereleases%5C%22%3Afalse%2C%5C%22filterReleaseTitlesByRegEx%5C%22%3A%5C%22%5ESolar%20Observatory%20Android%201%5C%5C%5C%5C.0%5C%5C%5C%5C.%5B0-9%5D%2B%24%5C%22%2C%5C%22apkFilterRegEx%5C%22%3A%5C%22%5Esolar-observatory-1%5C%5C%5C%5C.0%5C%5C%5C%5C.%5B0-9%5D%2B-%5B0-9%5D%2B%5C%5C%5C%5C.apk%24%5C%22%2C%5C%22versionDetection%5C%22%3Atrue%2C%5C%22useVersionCodeAsOSVersion%5C%22%3Afalse%2C%5C%22allowedSigningCertHashes%5C%22%3A%5C%228b967039651bb26db0f2dbf260c5cf44d52cb43a6862c68c798260492b7b2f29%5C%22%7D%22%7D">
-    <img alt="Get it on Obtainium" src="assets/badges/get-it-on-obtainium.png" width="161">
-  </a>
+  <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22pk.adnantariq.solarobservatory%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Fadnaan-tariq%2Fsolar-observatory-android%22%2C%22author%22%3A%22adnaan-tariq%22%2C%22name%22%3A%22Solar%20Observatory%22%2C%22additionalSettings%22%3A%22%7B%5C%22includePrereleases%5C%22%3Afalse%2C%5C%22filterReleaseTitlesByRegEx%5C%22%3A%5C%22%5ESolar%20Observatory%20Android%201%5C%5C%5C%5C.0%5C%5C%5C%5C.%5B0-9%5D%2B%24%5C%22%2C%5C%22apkFilterRegEx%5C%22%3A%5C%22%5Esolar-observatory-1%5C%5C%5C%5C.0%5C%5C%5C%5C.%5B0-9%5D%2B-%5B0-9%5D%2B%5C%5C%5C%5C.apk%24%5C%22%2C%5C%22versionDetection%5C%22%3Atrue%2C%5C%22useVersionCodeAsOSVersion%5C%22%3Afalse%2C%5C%22allowedSigningCertHashes%5C%22%3A%5C%228b967039651bb26db0f2dbf260c5cf44d52cb43a6862c68c798260492b7b2f29%5C%22%7D%22%7D"><img alt="Get it on Obtainium" src="assets/badges/get-it-on-obtainium.png" width="161"></a>
 </p>
 
 </div>
@@ -105,10 +84,10 @@ Obtainium tracks [GitHub Releases](https://github.com/adnaan-tariq/solar-observa
 Check the downloaded APK against the `.apk.sha256` file published in the same release:
 
 ```bash
-sha256sum -c solar-observatory-<version>-<code>.apk.sha256
+sha256sum -c solar-observatory-1.0.7-7.apk.sha256
 ```
 
-On Windows PowerShell, run `Get-FileHash -Algorithm SHA256 -LiteralPath solar-observatory-<version>-<code>.apk` and compare the output with the `.apk.sha256` file.
+On Windows PowerShell, run `Get-FileHash -Algorithm SHA256 -LiteralPath solar-observatory-1.0.7-7.apk` and compare the output with the `.apk.sha256` file (substituting your downloaded filename).
 
 Every official release is signed with the same upload certificate. Its SHA-256 fingerprint must match:
 
@@ -119,7 +98,7 @@ Every official release is signed with the same upload certificate. Its SHA-256 f
 Verify the APK signature with Android SDK `apksigner`:
 
 ```bash
-apksigner verify --print-certs solar-observatory-<version>-<code>.apk
+apksigner verify --print-certs solar-observatory-1.0.7-7.apk
 ```
 
 ## How releases are made
