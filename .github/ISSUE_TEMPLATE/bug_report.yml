@@ -1,0 +1,71 @@
+name: Bug report
+description: Report a problem in the Solar Observatory Android app
+title: "[Bug]: "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting an issue. Please remove any personal information (emails, locations, bill or meter numbers, account IDs) before submitting screenshots or logs.
+
+  - type: input
+    id: app-version
+    attributes:
+      label: App version
+      description: Found in Settings inside the app, or the APK filename you installed.
+      placeholder: "1.0.7"
+    validations:
+      required: true
+
+  - type: input
+    id: device
+    attributes:
+      label: Device model
+      placeholder: "e.g. Manufacturer and model"
+    validations:
+      required: true
+
+  - type: input
+    id: android-version
+    attributes:
+      label: Android version
+      placeholder: "Android 15"
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: What did you tap or do right before the issue happened?
+      placeholder: |
+        1. Open the app and go to ...
+        2. Tap ...
+        3. Observe ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: What did you expect to happen instead?
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+      description: What happened instead? Include any error message shown on screen.
+    validations:
+      required: true
+
+  - type: textarea
+    id: extra
+    attributes:
+      label: Additional context
+      description: Screen reader (TalkBack), large font/display size, network state, or cropped screenshots without private details.
+    validations:
+      required: false
