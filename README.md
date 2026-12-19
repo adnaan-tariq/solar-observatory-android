@@ -45,6 +45,16 @@
     <td align="center"><b>Power curve</b><br><sub>Today against a typical day</sub></td>
     <td align="center"><b>Analytics</b><br><sub>Cycles, ranges and self-use</sub></td>
   </tr>
+  <tr>
+    <td align="center" width="33%"><img src="assets/screenshots/04-bills.png" alt="Bills screen showing a net-metering credit balance and the month's meter exchange"></td>
+    <td align="center" width="33%"><img src="assets/screenshots/05-energy-impact.png" alt="Energy split and climate impact cards showing self-use and estimated CO2 avoided"></td>
+    <td align="center" width="33%"><img src="assets/screenshots/06-alerts.png" alt="Notification settings for readings gaps, grid limits and daily summaries"></td>
+  </tr>
+  <tr>
+    <td align="center"><b>Bills</b><br><sub>Net-metering credit and meter exchange</sub></td>
+    <td align="center"><b>Energy and impact</b><br><sub>Self-use split and CO₂ avoided</sub></td>
+    <td align="center"><b>Alerts</b><br><sub>Grid, data and daily notifications</sub></td>
+  </tr>
 </table>
 
 ## Features
