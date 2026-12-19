@@ -25,15 +25,11 @@
 
 ## Screenshots
 
-<!-- TODO: Replace this notice with the 3 screenshots saved under assets/screenshots/ once provided:
 <p align="center">
   <img src="assets/screenshots/01-dashboard.png" alt="Solar Observatory Dashboard showing live solar, home, and grid power flow" width="31%">&nbsp;&nbsp;
-  <img src="assets/screenshots/02-power-curve.png" alt="Solar Observatory intraday power curve comparing solar and home demand against a typical day" width="31%">&nbsp;&nbsp;
-  <img src="assets/screenshots/03-analytics.png" alt="Solar Observatory Analytics screen showing period totals and produced vs used energy charts" width="31%">
+  <img src="assets/screenshots/02-power-curve.png" alt="Solar Observatory intraday power curve comparing solar and home demand against a seven-day typical day" width="31%">&nbsp;&nbsp;
+  <img src="assets/screenshots/03-analytics.png" alt="Solar Observatory Analytics screen showing billing-cycle totals and produced versus used energy" width="31%">
 </p>
--->
-
-> **TODO:** App screenshots (Dashboard, Power curve, and Analytics) will be added to `assets/screenshots/` once captured.
 
 ## Features
 
