@@ -75,13 +75,13 @@ Obtainium tracks [GitHub Releases](https://github.com/adnaan-tariq/solar-observa
 
 ## Verify your download
 
-Check the downloaded APK against the `.apk.sha256` file published in the same release:
+Check the downloaded APK against the `.apk.sha256` file published in the same release (substituting your downloaded filename):
 
 ```bash
 sha256sum -c solar-observatory-1.0.7-7.apk.sha256
 ```
 
-On Windows PowerShell, run `Get-FileHash -Algorithm SHA256 -LiteralPath solar-observatory-1.0.7-7.apk` and compare the output with the `.apk.sha256` file (substituting your downloaded filename).
+On Windows PowerShell, run `Get-FileHash -Algorithm SHA256 -LiteralPath solar-observatory-1.0.7-7.apk` and compare the output with the `.apk.sha256` file.
 
 Every official release is signed with the same upload certificate. Its SHA-256 fingerprint must match:
 
@@ -89,7 +89,7 @@ Every official release is signed with the same upload certificate. Its SHA-256 f
 8b967039651bb26db0f2dbf260c5cf44d52cb43a6862c68c798260492b7b2f29
 ```
 
-Verify the APK signature with Android SDK `apksigner`:
+Verify the APK signature with Android SDK `apksigner` (substituting your downloaded filename):
 
 ```bash
 apksigner verify --print-certs solar-observatory-1.0.7-7.apk
