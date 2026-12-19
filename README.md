@@ -1,11 +1,9 @@
 <div align="center">
 
-<br>
-
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/brand/horizontal-on-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/brand/horizontal-ink.svg">
-  <img alt="Solar Observatory" src="assets/brand/horizontal-ink.svg" width="360">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/brand/hero-glass-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/brand/hero-glass-light.svg">
+  <img alt="Solar Observatory" src="assets/brand/hero-glass-light.svg" width="100%">
 </picture>
 
 <h3>Your rooftop solar, live on your phone.</h3>
